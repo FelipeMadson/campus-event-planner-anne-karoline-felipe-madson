@@ -1,0 +1,11 @@
+# Configuração mínima: só erros reais (pyflakes e pycodestyle de erro).
+# Regras de estilo (imports ordenados, simplificações) ficam de fora por causa do código legado.
+extend-exclude = [".venv"]
+
+[lint]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+# menu.py ajusta o sys.path antes do import (E402) e tem estilo legado (E701).
+"estudanteB-feature/menu.py" = ["E402", "E701"]
