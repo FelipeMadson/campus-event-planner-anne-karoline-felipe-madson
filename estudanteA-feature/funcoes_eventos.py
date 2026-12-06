@@ -45,13 +45,13 @@ def listar_eventos():
 
 
 def buscar_nome_evento(nome, substring=False):
-    nome_processado = nome.lower().strip
+    nome_processado = nome.lower().strip()
     if substring:
         resultados = list(
             filter(lambda e: nome_processado in e["nome"].lower(), eventos)
         )
     else:
-        resultador = list(
+        resultados = list(
             filter(lambda e: e["nome"].lower() == nome_processado, eventos)
         )
     return resultados
