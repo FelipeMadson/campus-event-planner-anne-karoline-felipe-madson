@@ -1,3 +1,6 @@
+from datetime import date, datetime
+
+
 # Função construtora de evento
 def evento(id, nome, data, local, categoria, participado):
     return {
@@ -69,12 +72,11 @@ def deletar_evento(id_evento):
     return None
 
 
-# Função para validar data (não pode ser uma data anterior a hoje)
+# Função para validar data.
+# Por padrão datas passadas são aceitas (permitir_passado=True);
+# com permitir_passado=False, datas anteriores a hoje são rejeitadas.
 # Formato padrão: "%d/%m/%Y" (ex.: "20/12/2025").
 def validar_data(data_str, formato="%d/%m/%Y", permitir_passado=True):
-
-    from datetime import datetime, date  # Isso não deve dar problema.
-
     if not isinstance(data_str, str):
         return False
 
