@@ -31,7 +31,13 @@ def main():
              if id_input is None: 
                  print("ID inválido.") 
                  continue
+             if any(e["id"] == id_input for e in funcoes.eventos):
+                 print("Já existe um evento com esse ID.")
+                 continue
              nome = input("Nome: ").strip() 
+             if not nome:
+                 print("Nome não pode ser vazio.")
+                 continue
              data = input("Data (dd/mm/aaaa): ").strip() 
              if not funcoes.validar_data(data):
                  print("Data inválida.")
